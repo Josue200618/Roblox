@@ -15,7 +15,7 @@ body {
 /* Cabecera con imagen de fondo y superposición oscura mediante gradiente */
 header {
     background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,.85)),
-                url('../img/robiox.avif') center/cover fixed; /* imagen centrada, cover y fija */
+                url('../img/roblox.avif') center/cover fixed; /* imagen centrada, cover y fija */
     min-height: 100vh; /* ocupa al menos la altura de la ventana */
     display: flex;
     flex-direction: column;
@@ -75,4 +75,135 @@ nav a::before {
 
 nav a:hover::before {
     transform: scaleX(1);
+}
+
+/* ******** HERO ******** */
+/* Area principal de presentación centrada */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Título grande con trazo y efecto de resplandor */
+.hero h1 {
+  font-size: 120px;
+  font-weight: 900;
+  color: transparent; /* relleno transparente para mostrar solo el trazo */
+  -webkit-text-stroke: 3px #fff;
+  text-shadow: 6px -6px 1px #000fff;
+}
+
+/* Párrafo del hero: tamaño responsivo mediante clamp y sombra */
+.hero p {
+  font-size: clamp(1.2rem, 2.5ww, 1.6rem);
+  max-width: 800px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0);
+}
+
+/* ********** MAIN Y SECCIONES ******** */  
+/* Contenedor principal centrado y con ancho relativo */  
+main {  
+  width: 90%;  
+  margin: auto;  
+}  
+
+/* Estilo base para secciones: tarjeta con sombra y bordes redondeados */  
+section {  
+  max-width: 90%;  
+  margin: 40px auto;  
+  padding: 20px 40px;  
+  border-radius: 20px;  
+  box-shadow: 0 2px 9px 6px rgba(0,0,0,.16);  
+}  
+
+/* Títulos de sección grandes y coloreados */  
+section h2 {  
+  font-size: 3.5rem;  
+  text-align: center;  
+  color: #0008ff;  
+  -webkit-text-stroke: 1px #0736317c;  
+}
+
+/* ******************** TARJETAS ******************** */
+/* Contenedor flexible para las tarjetas */
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+}
+
+/* Estilo de cada tarjeta:
+    - flex: permite que se adapten (crecer/encoger)
+    - max-width: limita su tamaño máximo
+    - fondo con imagen y gradiente oscuro encima */
+
+.card {
+    flex: 1 1 22%;    /* se adapta automáticamente según espacio */
+    max-width: 25%;    /* evita que se salgan del contenedor */
+    height: 320px;
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* contenido al final de la tarjeta */
+    background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.4)),
+                url('../img/card.jpg') center/cover no-repeat;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+/* Efecto hover: levanta y agranda ligeramente la tarjeta */
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,216,255,.3);
+}
+
+/* Titulo y párrafo dentro de la tarjeta */
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
+    color: #e0e0f8ff;
+    text-shadow: 0 0 15px rgba(0,216,255,.6);
+}
+
+.card p {
+    font-size: 1.1rem;
+}
+
+/* --- ¿QUÉ ES ROBLOX? --- */
+/* Sección con imagen de fondo y caja semitransparente para el contenido */
+.que-es {
+    background-image: url('../img/seo-roblox.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.que-es div {
+    width: 68%;
+    padding: 48px;
+    background-color: rgba(255,255,255,0.4); /* fondo blanco translucido */
+    border-radius: 10px;
+}
+
+/* ********** FOOTER ********** */
+/* Pie de página con degradado oscuro y borde superior azul */
+footer {
+    background: linear-gradient(to top, #080, #001122);
+    padding: 3rem 1rem;
+    text-align: center;
+    border-top: 3px solid #0048ff;
+    color: #fff;
+}
+footer p {
+    opacity: .8;
 }
